@@ -161,7 +161,7 @@ body{
         top: 0;
         bottom: auto;
         left: 0;
-        height: 56vh;
+        height: 92vh;
         width: auto;
         max-width: none;
     }
@@ -171,7 +171,7 @@ body{
         bottom: 0;
         left: 0;
         height: auto;
-        width: 76vw;
+        width: 70vw;
         max-width: 100vw;
     }
 
@@ -200,12 +200,12 @@ body{
 
     /* текст - ниже кроны, на всю ширину, поверх неба */
     .content{
-        top: 26vh;
+        top: 44vh;
         left: 0;
         right: 0;
         width: 100%;
-        height: 50vh;
-        padding: 0 4vw 0 21vw;
+        height: 38vh;
+        padding: 0 4vw 0 20vw;
         justify-content: flex-start;
         align-items: flex-start;
         overflow-y: auto;
@@ -214,14 +214,14 @@ body{
 
     /* флаг и герб - внизу справа */
     .symbol{
-        width: 46vw;
-        height: 12vh;
-        bottom: 2vh;
+        width: 44vw;
+        height: 11vh;
+        bottom: 6vh;
         right: 3vw;
     }
 
     .flag, .emblem{
-        width: 32%;
+        width: 34%;
     }
 }
 
@@ -236,17 +236,20 @@ body{
         font-size: 4.2vw;
     }
     #tree{
-        height: 54vh;
+        height: 90vh;
     }
     .content{
-        top: 25vh;
-        height: 51vh;
-        padding-left: 22vw;
+        top: 42vh;
+        height: 40vh;
+        padding-left: 21vw;
         padding-right: 3.5vw;
         justify-content: flex-start;
         align-items: flex-start;
     }
     #human{
-        width: 82vw;
+        width: 74vw;
+    }
+    .symbol{
+        bottom: 5vh;
     }
 }
