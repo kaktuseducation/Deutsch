@@ -32,18 +32,39 @@
             document.querySelector('.emblem').src = "img/emblems/" + land + ".svg";
 
             TEXT = document.querySelector('.content')
-            function size(){
+                        function size(){
                 let max_length = TEXT.textContent.length;
-                let width = 0.74*window.innerWidth;
-                let height = 0.85*window.innerHeight;
+                if (!max_length) return;
+                let width, height;
+                if (window.matchMedia('(max-width: 1000px)').matches){
+                    // телефон/планшет: считаем по фактическому блоку текста
+                    let cs = getComputedStyle(TEXT);
+                    width = TEXT.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+                    height = TEXT.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+                }
+                else{
+                    // десктоп: прежнее поведение без изменений
+                    width = 0.74*window.innerWidth;
+                    height = 0.85*window.innerHeight;
+                }
+                if (width <= 0 || height <= 0){
+                    width = 0.74*window.innerWidth;
+                    height = 0.85*window.innerHeight;
+                }
                 let size = Math.sqrt(0.7*width * height / max_length);
+                size = Math.max(11, Math.min(size, 24));
                 let space = 0.1*size;
                 TEXT.style.fontSize = size+ 'px';
                 TEXT.style.letterSpacing = space + 'px';
                 TEXT.style.lineHeight = '1.8';
             }
             window.addEventListener('resize', size);
+                        window.addEventListener('orientationchange', () => setTimeout(size, 250));
+            if (document.fonts && document.fonts.ready){
+                document.fonts.ready.then(size);
+            }
             size();
+            setTimeout(size, 100);
 
             const tree = document.getElementById('tree');
             function size_tree(){
