@@ -129,9 +129,31 @@ body{
 
 /* ============ телефон / планшет: та же композиция, что на десктопе ============ */
 @media (max-width: 1000px){
+    html, body{
+        min-height: 100%;
+    }
+
+    /* фон - отдельным слоем на весь экран: так небо гарантированно
+       занимает всю высоту, а не считается по высоте body */
     body{
-        background-attachment: scroll;
+        background: none;
         overflow-x: hidden;
+    }
+
+    body::before{
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+        background-image: url("../img/menu/sky.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        /* показываем левую часть панорамы - там холм под деревом,
+           а не пустая белая полоса снизу */
+        background-position: 8% 50%;
     }
 
     /* крона дерева - в левом верхнем углу, ствол вдоль левого края (как на десктопе) */
