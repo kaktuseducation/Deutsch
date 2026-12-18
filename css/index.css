@@ -68,17 +68,38 @@ body{
 
 /* ============ телефон / планшет ============ */
 @media (max-width: 1000px){
+    /* фон - отдельным слоем на весь экран */
+    body{
+        background: none;
+    }
+
+    body::before{
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+        background-image: url("../img/menu/main.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        /* кадрир вправо: замок и улица вместо левого дома
+           (0% - дом слева, 50% - замок, 100% - деревянная стена) */
+        background-position: 62% 50%;
+    }
+
     /* вывеска с названием - по центру, а не в левом верхнем углу */
     .img_container{
         display: flex;
         justify-content: center;
         align-items: center;
-        padding-top: 5vh;
+        padding-top: 3vh;
     }
 
     #pendulum-text{
-        width: 66%;
-        max-width: 92vw;
+        width: 84%;
+        max-width: 94vw;
     }
 
     /* меню с кнопкой - широкой полосой снизу */
